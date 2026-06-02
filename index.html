@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="A7Haus Studio — Presença digital pensada para marcas com posicionamento. Sites, portfólios e identidades digitais para negócios que querem se apresentar com mais autoridade.">
+  <title>A7Haus Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@100;200;300;400;500;600;700;800&family=Inter:wght@100;200;300;400;500;600;700;800&family=Sora:wght@100;200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --black: #06070a;
+      --surface: rgba(11, 15, 21, 0.72);
+      --surface-2: rgba(18, 24, 33, 0.88);
+      --border: rgba(211, 165, 120, 0.18);
+      --border-mid: rgba(211, 165, 120, 0.28);
+      --text: #edf2f7;
+      --muted: #a8b0bd;
+      --subtle: #7b879b;
+      --copper: #d8b18a;
+      --copper-strong: #f2cda1;
+      --glow: rgba(216, 177, 138, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at top, rgba(216, 177, 138, 0.08), transparent 28%),
+        linear-gradient(135deg, #040507 0%, #080b10 45%, #040507 100%);
+      color: var(--text);
+      font-family: 'Inter', 'Geist', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NOISE TEXTURE */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 76px 0 56px;
+      text-align: center;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 34px;
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .hero-logo {
+      width: 180px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    .hero-brand {
+      font-family: 'Space Grotesk', 'Geist', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: #cfd6df;
+      margin-top: 2px;
+      margin-bottom: 8px;
+    }
+
+    .logo-text {
+      font-family: 'Space Grotesk', 'Geist', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .logo-text em {
+      color: var(--copper);
+      font-style: normal;
+    }
+
+    .hero-title {
+      font-family: 'Sora', 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 16px;
+      max-width: 430px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      color: var(--copper);
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.72;
+      max-width: 330px;
+      margin: 0 auto;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 26px;
+    }
+
+    .tag {
+      font-family: 'Space Grotesk', 'Geist', sans-serif;
+      font-size: 10px;
+      color: #d5dbe4;
+      border: 0.5px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(13, 18, 25, 0.92), rgba(8, 11, 16, 0.98));
+      border-radius: 999px;
+      padding: 6px 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    /* LINKS */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 52px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(15, 20, 28, 0.88), rgba(9, 12, 17, 0.94));
+      border: 0.5px solid var(--border);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+      font-family: 'Inter', 'Geist', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .link-btn:hover {
+      border-color: var(--copper);
+      background: linear-gradient(180deg, rgba(18, 25, 35, 0.96), rgba(12, 17, 24, 0.98));
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(216, 177, 138, 0.08), inset 0 0 20px var(--glow);
+    }
+
+    .link-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .link-icon {
+      width: 32px;
+      height: 32px;
+      border: 0.5px solid var(--border-mid);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .link-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .link-label {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .link-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .link-arrow {
+      font-size: 16px;
+      color: var(--subtle);
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .link-btn:hover .link-arrow {
+      transform: translateX(3px);
+      color: var(--copper);
+    }
+
+    /* SECTION LABEL */
+    .sec-label {
+      font-size: 10px;
+      color: var(--subtle);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: var(--border);
+    }
+
+    /* PORTFOLIO PREVIEW */
+    .portfolio {
+      margin-bottom: 48px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .proj-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(13, 18, 25, 0.92), rgba(8, 11, 16, 0.98));
+      border: 0.5px solid var(--border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 18px 16px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .proj-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(216, 177, 138, 0.06), transparent 35%);
+      pointer-events: none;
+    }
+
+    .proj-card:hover {
+      border-color: rgba(216, 177, 138, 0.45);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(216, 177, 138, 0.08), inset 0 0 18px var(--glow);
+    }
+
+    .proj-card.featured {
+      grid-column: span 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .proj-cat {
+      font-family: 'Space Grotesk', 'Geist', sans-serif;
+      font-size: 9px;
+      color: var(--copper);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .proj-name {
+      font-family: 'Sora', 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .proj-type {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .proj-arrow {
+      font-size: 18px;
+      color: var(--subtle);
+      flex-shrink: 0;
+    }
+
+    /* FORMULÁRIO */
+    .form-section {
+      margin-bottom: 48px;
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      background: linear-gradient(180deg, rgba(12, 16, 23, 0.92), rgba(8, 11, 16, 0.96));
+      border: 0.5px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      font-family: 'Inter', 'Geist', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      padding: 12px 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--copper);
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--subtle);
+    }
+
+    .field select {
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .field select option {
+      background: #1a1a1a;
+    }
+
+    .field textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, rgba(216, 177, 138, 0.08), rgba(216, 177, 138, 0.16));
+      border: 0.5px solid rgba(216, 177, 138, 0.5);
+      color: var(--copper);
+      font-family: 'Space Grotesk', 'Geist', sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 16px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      margin-top: 4px;
+    }
+
+    .submit-btn:hover {
+      background: var(--copper);
+      color: var(--black);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .form-msg {
+      font-size: 12px;
+      text-align: center;
+      padding: 12px;
+      display: none;
+    }
+
+    .form-msg.success {
+      color: #5DCAA5;
+      border: 0.5px solid #0F6E56;
+    }
+
+    .form-msg.error {
+      color: #F09595;
+      border: 0.5px solid #A32D2D;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      padding-top: 32px;
+      border-top: 0.5px solid var(--border);
+    }
+
+    .footer-logo {
+      font-size: 10px;
+      color: var(--subtle);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .footer-logo em {
+      color: var(--copper);
+      font-style: normal;
+    }
+
+    .footer-copy {
+      font-size: 10px;
+      color: #2a2a2a;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .links {
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+
+    .portfolio {
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .form-section {
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="logo-wrap">
+        <img class="hero-logo" src="img/logo-bg.png" alt="A7Haus Studio logo" />
+      </div>
+      <div class="hero-title">Presença digital pensada para marcas com <em>POSICIONAMENTO.</em></div>
+      <p class="hero-sub">Sites, portfólios e identidades digitais para negócios que querem se apresentar com mais
+        autoridade.</p>
+      <div class="hero-tags">
+        <span class="tag">Sites</span>
+        <span class="tag">Portfólios</span>
+        <span class="tag">Social Media</span>
+        <span class="tag">Rio de Janeiro</span>
+      </div>
+    </div>
+
+    <!-- LINKS RÁPIDOS -->
+    <div class="links">
+      <a class="link-btn"
+        href="https://wa.me/55SEUNUMERO?text=Olá!%20Vi%20o%20perfil%20da%20A7Haus%20e%20quero%20saber%20mais."
+        target="_blank">
+        <div class="link-btn-left">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="1.5" stroke-linecap="round">
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+          </div>
+          <div>
+            <div class="link-label">Fale no WhatsApp</div>
+            <div class="link-sub">Resposta em até 2h</div>
+          </div>
+        </div>
+        <div class="link-arrow">→</div>
+      </a>
+
+      <a class="link-btn" href="https://instagram.com/a7haus" target="_blank">
+        <div class="link-btn-left">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="1.5" stroke-linecap="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.8" fill="#E1306C" stroke="none" />
+            </svg>
+          </div>
+          <div>
+            <div class="link-label">@a7haus</div>
+            <div class="link-sub">Bastidores e projetos</div>
+          </div>
+        </div>
+        <div class="link-arrow">→</div>
+      </a>
+
+      <a class="link-btn" href="#portfolio">
+        <div class="link-btn-left">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b8a98a" stroke-width="1.5" stroke-linecap="round">
+              <rect x="3" y="5" width="7" height="6" />
+              <rect x="14" y="5" width="7" height="6" />
+              <rect x="3" y="15" width="7" height="6" />
+              <rect x="14" y="15" width="7" height="6" />
+            </svg>
+          </div>
+          <div>
+            <div class="link-label">Ver Portfólio</div>
+            <div class="link-sub">Projetos entregues</div>
+          </div>
+        </div>
+        <div class="link-arrow">→</div>
+      </a>
+
+      <a class="link-btn" href="#orcamento">
+        <div class="link-btn-left">
+          <div class="link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#b8a98a" stroke-width="1.5" stroke-linecap="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="9" y1="13" x2="15" y2="13" />
+              <line x1="9" y1="17" x2="12" y2="17" />
+            </svg>
+          </div>
+          <div>
+            <div class="link-label">Solicitar Orçamento</div>
+            <div class="link-sub">Gratuito e sem compromisso</div>
+          </div>
+        </div>
+        <div class="link-arrow">→</div>
+      </a>
+    </div>
+
+    <!-- PORTFOLIO (ocultado temporariamente) -->
+    <!--
+  <div class="portfolio" id="portfolio">
+    <div class="sec-label">Portfólio</div>
+    <div class="portfolio-grid">
+      <div class="proj-card featured">...</div>
+      <div class="proj-card">...</div>
+      <div class="proj-card">...</div>
+    </div>
+  </div>
+  -->
+
+    <!-- FORMULÁRIO -->
+    <div class="form-section" id="orcamento">
+      <div class="sec-label">Orçamento</div>
+      <form class="form" id="formOrcamento">
+        <div class="form-row">
+          <div class="field">
+            <label>Nome *</label>
+            <input type="text" name="nome" placeholder="Seu nome" required>
+          </div>
+          <div class="field">
+            <label>WhatsApp *</label>
+            <input type="tel" name="whatsapp" placeholder="(21) 99999-9999" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>E-mail</label>
+          <input type="email" name="email" placeholder="seu@email.com">
+        </div>
+        <div class="field">
+          <label>Tipo de projeto *</label>
+          <select name="tipo" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="Site institucional">Site institucional</option>
+            <option value="Portfólio">Portfólio</option>
+            <option value="Landing page">Landing page</option>
+            <option value="Social media">Social media / Captação de vídeo</option>
+            <option value="Identidade digital">Identidade digital</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Prazo</label>
+          <select name="prazo">
+            <option value="" disabled selected>Quando precisa?</option>
+            <option value="Urgente (até 2 semanas)">Urgente — até 2 semanas</option>
+            <option value="1 mês">1 mês</option>
+            <option value="2-3 meses">2 a 3 meses</option>
+            <option value="Sem pressa">Sem pressa</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Conta mais (opcional)</label>
+          <textarea name="descricao"
+            placeholder="Fale sobre seu projeto, referências, o que você precisa..."></textarea>
+        </div>
+        <div class="field">
+          <label>Como nos conheceu?</label>
+          <select name="origem">
+            <option value="" disabled selected>Selecione</option>
+            <option value="Instagram">Instagram</option>
+            <option value="Indicação">Indicação</option>
+            <option value="Google">Google</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <button type="submit" class="submit-btn" id="submitBtn">Enviar solicitação</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <img class="hero-logo" src="img/logo-bg.png" alt="A7Haus Studio" style="width: 150px; margin: 0 auto 8px;" />
+    </div>
+
+  </div>
+
+  <script>
+    const NOTION_TOKEN = 'SEU_NOTION_TOKEN_AQUI';
+    const DATABASE_ID = 'SEU_DATABASE_ID_AQUI';
+
+    document.getElementById('formOrcamento').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      const msg = document.getElementById('formMsg');
+      const data = new FormData(this);
+      const fields = Object.fromEntries(data.entries());
+
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+      msg.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/orcamento', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(fields)
+        });
+
+        if (res.ok) {
+          msg.textContent = '✓ Solicitação recebida! Retornaremos em até 24h.';
+          msg.className = 'form-msg success';
+          msg.style.display = 'block';
+          this.reset();
+        } else {
+          throw new Error('Erro no envio');
+        }
+      } catch (err) {
+        msg.textContent = '✕ Erro ao enviar. Tente pelo WhatsApp.';
+        msg.className = 'form-msg error';
+        msg.style.display = 'block';
+      }
+
+      btn.disabled = false;
+      btn.textContent = 'Enviar solicitação';
+    });
+  </script>
+
+</body>
+
+</html>
